@@ -14,7 +14,7 @@ CFLAGS	= -Wall -Wextra -Werror -g
 LINKS		= -Llibft -lft
 CC			= gcc
 RM			= rm -f
-INC			= -Iincludes -Ilibft
+INC			= -Iincludes -Ilibft/include
 UNAME 	:= ${shell uname}
 OBJ			= ${SRC:.c=.o}
 SRC			= push_swap.c srcs/stack.c srcs/operations_0.c srcs/operations_1.c \
@@ -54,6 +54,9 @@ docs-serve:	web  ## live-reload docs at http://localhost:3000
 e2e:		docs  ## Playwright on the built site (SITE_URL=... for the live one)
 					cd web && npx playwright test
 
+libft-sync:	## vendor libft release V (make libft-sync V=2.1.0); never edit libft/ by hand
+					sh libft/sync.sh ${V}
+
 help:		## list targets
 					@grep -E '^[a-z0-9-]+:.*##' Makefile | sed 's/:.*##/\t/' | expand -t 14
 
@@ -66,4 +69,4 @@ fclean:		clean
 
 re: 			fclean all
 
-.PHONY : 	all clean fclean re bonus style test web docs docs-serve e2e help
+.PHONY : 	all clean fclean re bonus style test web docs docs-serve e2e help libft-sync
