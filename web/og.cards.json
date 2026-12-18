@@ -1,0 +1,18 @@
+[
+  {
+    "out": "../docs/assets/og.jpg",
+    "path": "push_swap",
+    "title": ["Two stacks,", "eleven moves."],
+    "meta": "C · 500 numbers in 6,784 moves · checker tests",
+    "image": "../docs/assets/visualiser.png",
+    "position": "30% 40%"
+  },
+  {
+    "out": "../docs/assets/og-demo.jpg",
+    "path": "push_swap/demo",
+    "title": ["Watch C sort,", "move by move."],
+    "meta": "push_swap visualiser · WebAssembly, no emscripten",
+    "image": "../docs/assets/visualiser.png",
+    "position": "30% 40%"
+  }
+]

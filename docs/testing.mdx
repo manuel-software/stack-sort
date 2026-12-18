@@ -1,0 +1,32 @@
+---
+title: Testing
+description: A checker in Python replays every move, on all small inputs, random large inputs and bad input, on a sanitizer build.
+---
+
+```bash
+make test
+```
+
+builds push_swap with AddressSanitizer and UBSan, then runs `tests/check.py`, which acts
+as the checker: it runs the program, replays every printed move on its own two stacks, and
+checks that a ends up sorted and b empty. `tests/args.sh` then checks the exact output
+and exit code for argument edge cases (overflow, leading zeros, the `int` limits).
+
+| What | Cases | Expectation |
+|------|-------|-------------|
+| Bad input | letters, signs, empty, out of `int` range, duplicates, overflow | `Error` on stderr, nothing on stdout, exit 1 |
+| No arguments | `./push_swap` | nothing, exit 0 |
+| Already sorted | 1 to 100 numbers | no moves |
+| Every order | all permutations of 2, 3, 4 and 5 numbers | sorted, ≤ 3 moves for 3, ≤ 12 for 5 |
+| Extremes | `INT_MAX`, `INT_MIN`, negatives | sorted |
+| Random | 20 × 100 and 5 × 500 numbers, fixed seeds | sorted, ≤ 1,100 and ≤ 7,000 moves |
+
+The move budgets sit just above the current worst case, so a change that makes the sort
+longer fails the run. Leaks show up as sanitizer output on stderr, which also fails it.
+
+```text
+worst case moves: 2 numbers 1, 3 numbers 2, 4 numbers 8, 5 numbers 10, 100 numbers 1084, 500 numbers 6784
+```
+
+The browser tests (`make e2e`) also run the WebAssembly build on 5, 10, 100 and 500
+numbers and check that the replay ends sorted.

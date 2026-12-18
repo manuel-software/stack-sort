@@ -1,0 +1,39 @@
+---
+title: Usage
+description: The two stacks, the eleven moves, valid input and errors.
+---
+
+```bash
+./push_swap <integer> [integer ...]
+```
+
+The numbers start on **stack a**, first argument on top. **Stack b** starts empty.
+push_swap prints the moves that leave a sorted, smallest on top, with b empty. It prints
+nothing when the input is already sorted.
+
+## The eleven moves
+
+| Move | Effect |
+|------|--------|
+| `sa` / `sb` | swap the top two numbers of a / b |
+| `ss` | `sa` and `sb` together |
+| `pa` / `pb` | take the top of b and put it on a / the top of a onto b |
+| `ra` / `rb` | rotate a / b up: the top number goes to the bottom |
+| `rr` | `ra` and `rb` together |
+| `rra` / `rrb` | rotate a / b down: the bottom number comes to the top |
+| `rrr` | `rra` and `rrb` together |
+
+## Errors
+
+Any bad input prints `Error` on stderr, nothing on stdout, and exits with 1:
+
+- an argument that isn't an integer (`hh`, `--1`, `-`, an empty string, `1 3 2` as one argument),
+- an integer outside the `int` range (`2147483648`, `-2147483649`),
+- a number given twice (`3 3`, or `0 -0`).
+
+```text
+$ ./push_swap 1 2 3 3
+Error
+```
+
+With no arguments push_swap prints nothing and exits with 0.

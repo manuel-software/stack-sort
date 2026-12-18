@@ -1,0 +1,52 @@
+---
+title: Sorting with two stacks
+description: Sort a list of integers using only two stacks and eleven moves, in as few moves as possible. A C program, a replaying checker, and a browser visualiser.
+---
+
+<Hero
+  label="push_swap"
+  title={<>Two stacks,<br />eleven moves.</>}
+  lead="push_swap reads a list of integers and prints the moves that sort it, using only two stacks and eleven operations: swap, push, rotate and reverse rotate. The goal is the shortest list of moves. It sorts 100 numbers in 1,084 moves and 500 in 6,784, every time."
+  image="assets/visualiser.png"
+  imageAlt="The browser visualiser sorting 100 numbers, drawn as bars on stacks a and b"
+  demo="demo/"
+  github="https://github.com/mlrcbsousa/push_swap"
+/>
+
+<Spec items={[["language", "C"], ["input", "integers as arguments"], ["output", "moves, one per line"], ["100 / 500 numbers", "1,084 / 6,784 moves"]]} />
+
+## Quick start
+
+```bash
+git clone https://github.com/mlrcbsousa/push_swap.git && cd push_swap
+make                       # builds ./push_swap
+./push_swap 3 -1 42 7      # prints the moves
+make test                  # replays every move and checks the result
+```
+
+```text
+$ ./push_swap 2 1 3
+sa
+```
+
+Or [watch it sort in the browser](demo/): the same C, compiled to WebAssembly, with
+the moves replayed as bars.
+
+## What's inside
+
+<Cards>
+  <Card title="The rules" href="./usage">
+    Two stacks, eleven moves, what counts as valid input, and when it prints Error.
+  </Card>
+  <Card title="The algorithm" href="./algorithm">
+    Hand-tuned sorts for up to 5 numbers, and a radix sort on bits for everything bigger.
+  </Card>
+  <Card title="Tested by replay" href="./testing">
+    A checker replays every move: all orders of up to 5 numbers, random 100 and 500, bad input.
+  </Card>
+  <Card title="Browser visualiser" href="./web">
+    The real C in WebAssembly. Play, step, scrub, change the speed, or type your own numbers.
+  </Card>
+</Cards>
+
+Personal learning project.

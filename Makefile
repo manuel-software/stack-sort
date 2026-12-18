@@ -34,16 +34,36 @@ all:			${NAME}
 style:
 					-norminette $$( find . -type f \( -name "*.c" -or -name "*.h" \) )
 
-test:			${NAME}
-					-./tests.sh
+test:		## checker and argument tests on an AddressSanitizer + UBSan build
+					${MAKE} -C libft
+					${CC} -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=undefined \
+						${INC} ${SRC} ${LINKS} -o tests/push_swap_asan
+					python3 tests/check.py tests/push_swap_asan
+					tests/args.sh tests/push_swap_asan
+
+web:		## browser visualiser: the C compiled to WebAssembly (needs clang)
+					cd web && npm ci && npm run build
+
+docs:		web  ## docs site in site/ (visualiser at /demo/)
+					cd website && npm ci && npm run build
+					rm -rf site && cp -r website/out site
+
+docs-serve:	web  ## live-reload docs at http://localhost:3000
+					cd website && npm ci && npm run dev
+
+e2e:		docs  ## Playwright on the built site (SITE_URL=... for the live one)
+					cd web && npx playwright test
+
+help:		## list targets
+					@grep -E '^[a-z0-9-]+:.*##' Makefile | sed 's/:.*##/\t/' | expand -t 14
 
 clean:
 					${MAKE} clean -C libft
 					${RM} ${OBJ}
 
 fclean:		clean
-					${RM} ${NAME}
+					${RM} ${NAME} tests/push_swap_asan
 
 re: 			fclean all
 
-.PHONY : 	all clean fclean re bonus
+.PHONY : 	all clean fclean re bonus style test web docs docs-serve e2e help

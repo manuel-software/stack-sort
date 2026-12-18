@@ -1,0 +1,35 @@
+---
+title: Visualiser
+description: Watch push_swap sort in the browser. The C program compiled to WebAssembly, its moves replayed on two stacks of bars.
+---
+
+[Open the visualiser](demo/). Each number is a bar whose length is its rank. Stack a is on
+the left, b on the right.
+
+<ButtonLink href="demo/">Open the visualiser</ButtonLink>
+
+- **Play / Pause** (space), **◀ ▶** step one move (arrow keys), and the slider scrubs to any move.
+- **speed** doubles at each step, from 1 to 1,024 moves a second.
+- **numbers** picks 5, 10, 100 or 500 random numbers; **Shuffle** (r) draws new ones.
+- Type **your own numbers** to sort them, or bad input to see the error.
+- **Share** copies a link that replays the same input.
+
+## The real C, not a port
+
+The page runs push_swap's own C sources, compiled with clang and no emscripten:
+
+```bash
+clang --target=wasm32 -std=gnu17 -O2 -nostdlib -ffreestanding -fno-builtin \
+  -I web/wasm/include -I includes -I libft \
+  -Wl,--no-entry -Wl,--export=run -Wl,--export=malloc -Wl,--export=free \
+  -o push_swap.wasm web/wasm/runtime.c web/wasm/entry.c push_swap.c srcs/*.c libft/*.c
+```
+
+- `web/wasm/runtime.c` gives the program what it needs from the system: `malloc` and
+  `free`, `write` (sent to JavaScript, which collects stdout and stderr) and `exit`
+  (which ends the run).
+- `web/wasm/entry.c` exports `run(argc, argv)`, which calls the real `main`.
+- Each run gets a fresh instance, so globals and the heap start clean, like a new process.
+
+The program is about 4.5 KB of WebAssembly. The page checks the moves itself, the same
+way the test checker does, and shows **sorted ✓** at the end.
