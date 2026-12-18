@@ -141,7 +141,7 @@ void	ft_putendl(char *str);
 
 // Added for push_swap
 long	ft_atol(const char *str);
-t_list	*ft_lstfind(t_list *list, void *data, int (*cmp)());
+t_list	*ft_lstfind(t_list *list, void *data, int (*cmp)(void *, void *));
 t_list	*ft_lstat(t_list *list, unsigned int nbr);
 void	*ft_lstmin_int(t_list *list);
 void	*ft_lstmax_int(t_list *list);
