@@ -1,0 +1,46 @@
+---
+title: The algorithm
+description: How push_swap picks its moves. Small sorts for up to 5 numbers, a median split for 4 and 5, and a radix sort on bits for the rest.
+---
+
+`main` reads the numbers onto stack a, stops if they are already sorted, then picks a
+strategy by size.
+
+## Up to 3 numbers: sort_small
+
+Three numbers have six orders, and each needs at most two moves. `sort_small` looks at
+the top two and the extremes:
+
+- largest on top and smallest next: `ra`,
+- smallest on top and largest next, or the top bigger than the next: `sa`,
+- otherwise `rra`,
+
+and repeats until a is sorted. `3 2 1` becomes `sa`, `rra`.
+
+## 4 and 5 numbers: sort_medium
+
+1. Push the numbers below the median to b (`pb`), rotating the others out of the way (`ra`).
+2. Sort the 2 or 3 left on a with `sort_small`.
+3. If b is in ascending order, `sb` so its larger number comes back first.
+4. `pa` until b is empty.
+
+The worst order of 5 numbers takes 10 moves.
+
+## More than 5: radix sort on bits
+
+Think of sorting a pile of numbered cards by looking at one binary digit at a time.
+
+1. **Replace each number by its rank**, 0 to n − 1 (`transform_stack_contents_to_index`).
+   `[42, -7, 300]` becomes `[1, 0, 2]`. Now every value is a small, non-negative integer.
+2. **For each bit, lowest first**, go once through all of a: if the bit is 1, `ra` (keep it
+   in a); if it is 0, `pb` (park it in b). Then `pa` everything back.
+3. Each pass is a stable split, so after the last bit a is sorted.
+
+100 numbers need 7 bits (2⁷ = 128) and 500 need 9, which is why the move count doesn't
+depend on the order: **1,084** moves for 100 and **6,784** for 500, every time.
+
+<Callout title="Room to improve">
+Radix is simple and predictable, but not the shortest. Greedy "cheapest move" insertion
+sorts get 100 numbers under 700 moves and 500 under 5,500. The visualiser is a good place
+to compare.
+</Callout>

@@ -18,3 +18,5 @@ jobs:
         run: norminette push_swap.c srcs includes
       - name: Argument tests
         run: tests/args.sh ./push_swap
+      - name: Checker tests (AddressSanitizer + UBSan)
+        run: make test

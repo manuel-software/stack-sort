@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>push_swap visualiser</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%230a0a0b%22/%3E%3Cpath d=%22M3 5l3 3-3 3%22 stroke=%22%237b93ff%22 stroke-width=%221.6%22 fill=%22none%22/%3E%3Cpath d=%22M8 11h5%22 stroke=%22%23f2f2f0%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
+<meta name="version" content="__VERSION__" data-sha="__SHA__">
+<meta name="description" content="Watch a C sorting program with two stacks and eleven moves sort 500 numbers in under 7,000 moves. The real C, compiled to WebAssembly, replayed as bars.">
+<link rel="canonical" href="__SITE_URL__/demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="push_swap · manuel.software">
+<meta property="og:url" content="__SITE_URL__/demo/">
+<meta property="og:title" content="push_swap visualiser">
+<meta property="og:description" content="Sort numbers with two stacks and eleven moves. The real C program runs in your browser and the page replays every move.">
+<meta property="og:image" content="__SITE_URL__/demo/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="push_swap visualiser: ft_split running in WebAssembly, with its result and bytes">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="push_swap visualiser">
+<meta name="twitter:description" content="Two stacks, eleven moves, 500 numbers. Watch a C sorting program run in your browser.">
+<meta name="twitter:image" content="__SITE_URL__/demo/og.jpg">
+<meta name="author" content="Manuel Sousa">
+<meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<meta name="claude:search" content="A visualiser for a two-stack sorting program compiled to WebAssembly: bars for stacks a and b, play, step, scrub, speed, size and custom input, with move counts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root { --bg: #f4f4f1; --fg: #0a0a0b; --muted: #ebebe6; --muted-fg: #55555e; --faint: #696970; --border: #dcdcd6; --accent: #1d3fd8; --err: #b3261e; --ok: #1b7a3a;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a0a0b; --fg: #f2f2f0; --muted: #141417; --muted-fg: #a1a1a8; --faint: #85858d; --border: #222226; --accent: #7b93ff; --err: #ff8a80; --ok: #6fd38f; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); }
+  body { min-height: 100dvh; display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .mark { font: 600 15px var(--mono); white-space: nowrap; } .mark b { color: var(--accent); font-weight: 600; } .mark .path { color: var(--muted-fg); font-weight: 400; }
+  nav.top { display: flex; gap: 6px; margin-left: auto; }
+  button, .btn, select { font: 13px var(--mono); color: var(--fg); background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; min-height: 40px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  button:hover, .btn:hover { border-color: var(--fg); }
+  button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  select { background: var(--bg); }
+  main { flex: 1; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 12px 16px 16px; max-width: 1200px; width: 100%; margin: 0 auto; }
+  .stat { font: 500 14px var(--mono); display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+  .stat [data-stat][data-sorted="true"] { color: var(--ok); }
+  .ops { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 12px var(--mono); color: var(--muted-fg); }
+  canvas { width: 100%; height: 100%; min-height: 52vh; display: block; border: 1px solid var(--border); border-radius: 6px; background: var(--muted); touch-action: pan-y; }
+  .controls { display: grid; gap: 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row label { font: 12px var(--mono); color: var(--muted-fg); display: flex; gap: 8px; align-items: center; }
+  #scrub { width: 100%; accent-color: var(--accent); height: 28px; }
+  #speed { width: 120px; accent-color: var(--accent); }
+  form#own { display: flex; gap: 8px; }
+  form#own input { flex: 1; min-width: 0; font: 16px var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; }
+  form#own input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+  .err { font: 13px var(--mono); color: var(--err); margin: 0; }
+  footer { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--border); font: 12px var(--mono); color: var(--muted-fg); }
+  footer a { color: inherit; }
+  @media (min-width: 860px) { main { padding: 20px 24px; } canvas { min-height: 60vh; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="mark"><b>~/&gt;</b> push_swap <span class="path">~/visualiser</span></span>
+  <nav class="top"><button data-share title="Copy a link to this exact input">Share</button><a class="btn" href="../">Docs</a></nav>
+</header>
+<main>
+  <div class="stat"><span data-stat>Loading the WebAssembly build…</span><span class="ops" data-ops></span></div>
+  <canvas aria-label="Stacks a and b, each number drawn as a bar whose length is its rank"></canvas>
+  <div class="controls">
+    <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move">
+    <div class="row">
+      <button data-back aria-label="Back one move">◀</button>
+      <button data-play aria-pressed="false">Play</button>
+      <button data-step aria-label="Forward one move">▶</button>
+      <label>speed <input id="speed" type="range" min="0" max="10" value="6"></label>
+      <label>numbers <select id="size"><option>5</option><option>10</option><option selected>100</option><option>500</option></select></label>
+      <button data-shuffle>Shuffle</button>
+    </div>
+    <form id="own"><input id="nums" inputmode="numeric" autocomplete="off" placeholder="your numbers: 3 -1 42 7" aria-label="Your own numbers"><button type="submit">Sort</button></form>
+    <p class="err" data-error hidden></p>
+  </div>
+</main>
+<footer><span>The C program compiled with clang --target=wasm32 · keys: space, ← →, r</span><span>Build <code data-version>__VERSION__</code> · <a href="../">docs</a> · <a href="https://github.com/mlrcbsousa/push_swap">source</a></span></footer>
+<script type="module">/*BUNDLE*/</script>
+</body>
+</html>
