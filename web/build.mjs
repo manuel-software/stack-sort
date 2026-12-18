@@ -8,12 +8,14 @@ import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 
 const srcs = readdirSync("../srcs").filter((f) => f.endsWith(".c")).sort().map((f) => `../srcs/${f}`);
-// get_next_line reads files; push_swap never calls it, so it stays out.
-const lib = readdirSync("../libft").filter((f) => f.endsWith(".c") && !f.startsWith("get_next_line")).sort().map((f) => `../libft/${f}`);
+// libft (vendored release, see libft.lock) minus what needs files: file/ and get_next_line.
+const lib = readdirSync("../libft/src", { recursive: true })
+  .filter((f) => f.endsWith(".c") && !f.startsWith("file/") && !f.endsWith("get_next_line.c"))
+  .sort().map((f) => `../libft/src/${f}`);
 mkdirSync("dist", { recursive: true });
 execFileSync(process.env.CLANG ?? "clang", [
   "--target=wasm32", "-std=gnu17", "-O2", "-nostdlib", "-ffreestanding", "-fno-builtin", "-Wall", "-Wextra", "-Werror",
-  "-I", "wasm/include", "-I", "../includes", "-I", "../libft",
+  "-I", "wasm/include", "-I", "../includes", "-I", "../libft/include",
   "-Wl,--no-entry", "-Wl,--export=run", "-Wl,--export=malloc", "-Wl,--export=free", "-Wl,--export=live_allocations", "-Wl,--allow-undefined",
   "-o", "dist/push_swap.wasm", "wasm/runtime.c", "wasm/entry.c", "../push_swap.c", ...srcs, ...lib,
 ], { stdio: "inherit" });

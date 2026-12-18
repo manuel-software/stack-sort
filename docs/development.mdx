@@ -6,6 +6,7 @@ description: Build, test and document push_swap. Make targets, CI and the docs s
 | Target | What it does |
 |--------|--------------|
 | `make` | builds `./push_swap` (and `libft/libft.a`) |
+| `make libft-sync V=x.y.z` | vendor that [libft](https://mlrcbsousa.github.io/libft/projects/) release into `libft/`; CI fails if the copy drifts from `libft.lock` |
 | `make test` | `tests/check.py` on an AddressSanitizer + UBSan build |
 | `make style` | norminette |
 | `make web` | the WebAssembly visualiser in `web/dist/` (needs clang and lld) |
