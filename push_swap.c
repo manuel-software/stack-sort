@@ -20,9 +20,26 @@ static void	error(t_list *list)
 	exit(EXIT_FAILURE);
 }
 
-static t_bool	is_equal(void *content, void *data)
+static int	is_equal(void *content, void *data)
 {
 	return (*(int *)content == *(int *)data);
+}
+
+/* At most 10 significant digits, so ft_atol cannot overflow */
+static t_bool	is_short_number(char *str)
+{
+	int	digits;
+
+	if (!ft_isnumber(str))
+		return (FALSE);
+	if (*str == '-')
+		str++;
+	while (*str == '0' && *(str + 1))
+		str++;
+	digits = 0;
+	while (str[digits])
+		digits++;
+	return (digits <= 10);
 }
 
 static t_bool	valid(int argc, char *argv[], t_stack *stack)
@@ -34,7 +51,7 @@ static t_bool	valid(int argc, char *argv[], t_stack *stack)
 		return (FALSE);
 	while (argc)
 	{
-		if (!ft_isnumber(argv[argc - 1]))
+		if (!is_short_number(argv[argc - 1]))
 			return (FALSE);
 		tmp = ft_atol(argv[argc-- - 1]);
 		if (tmp > INT_MAX || tmp < INT_MIN)
@@ -57,6 +74,8 @@ int	main(int argc, char *argv[])
 
 	a = (t_stack){NULL, 0};
 	b = (t_stack){NULL, 0};
+	if (argc < 2)
+		return (0);
 	if (!valid(argc - 1, &argv[1], &a))
 		error(NULL);
 	if (!ft_islstsorted_int(a.head))
