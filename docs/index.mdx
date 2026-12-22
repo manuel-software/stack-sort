@@ -4,13 +4,13 @@ description: Sort a list of integers using only two stacks and eleven moves, in 
 ---
 
 <Hero
-  label="push_swap"
+  label="stack-sort"
   title={<>Two stacks,<br />eleven moves.</>}
-  lead="push_swap reads a list of integers and prints the moves that sort it, using only two stacks and eleven operations: swap, push, rotate and reverse rotate. The goal is the shortest list of moves. It sorts 100 numbers in 1,084 moves and 500 in 6,784, every time."
+  lead="Stack Sort reads a list of integers and prints the moves that sort it, using only two stacks and eleven operations: swap, push, rotate and reverse rotate. The goal is the shortest list of moves. It sorts 100 numbers in 1,084 moves and 500 in 6,784, every time."
   image="assets/visualiser.png"
   imageAlt="The browser visualiser sorting 100 numbers, drawn as bars on stacks a and b"
   demo="demo/"
-  github="https://github.com/mlrcbsousa/push_swap"
+  github="https://github.com/mlrcbsousa/stack-sort"
 />
 
 <Spec items={[["language", "C"], ["input", "integers as arguments"], ["output", "moves, one per line"], ["100 / 500 numbers", "1,084 / 6,784 moves"]]} />
@@ -18,7 +18,7 @@ description: Sort a list of integers using only two stacks and eleven moves, in 
 ## Quick start
 
 ```bash
-git clone https://github.com/mlrcbsousa/push_swap.git && cd push_swap
+git clone https://github.com/mlrcbsousa/stack-sort.git && cd stack-sort
 make                       # builds ./push_swap
 ./push_swap 3 -1 42 7      # prints the moves
 make test                  # replays every move and checks the result

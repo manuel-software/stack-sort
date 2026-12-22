@@ -1,6 +1,6 @@
 ---
 title: Visualiser
-description: Watch push_swap sort in the browser. The C program compiled to WebAssembly, its moves replayed on two stacks of bars.
+description: Watch Stack Sort sort in the browser. The C program compiled to WebAssembly, its moves replayed on two stacks of bars.
 ---
 
 [Open the visualiser](demo/). Each number is a bar whose length is its rank. Stack a is on
@@ -16,7 +16,7 @@ the left, b on the right.
 
 ## The real C, not a port
 
-The page runs push_swap's own C sources, compiled with clang and no emscripten:
+The page runs the program's own C sources, compiled with clang and no emscripten:
 
 ```bash
 clang --target=wasm32 -std=gnu17 -O2 -nostdlib -ffreestanding -fno-builtin \

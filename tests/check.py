@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for push_swap: a checker that replays the moves, plus error cases.
+"""Tests for the sorter: a checker that replays the moves, plus error cases.
 
 Usage: tests/check.py [./push_swap]
 

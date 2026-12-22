@@ -1,15 +1,3 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: msousa <msousa@student.42.fr>              +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2021/10/29 15:00:20 by msousa            #+#    #+#              #
-#    Updated: 2022/02/09 20:57:56 by msousa           ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
 CFLAGS	= -Wall -Wextra -Werror -g
 LINKS		= -Llibft -lft
 CC			= gcc
@@ -30,9 +18,6 @@ ${NAME}:	${OBJ}
 					${CC} ${CFLAGS} ${INC} -c $< -o $@
 
 all:			${NAME}
-
-style:
-					-norminette $$( find . -type f \( -name "*.c" -or -name "*.h" \) )
 
 test:		## checker and argument tests on an AddressSanitizer + UBSan build
 					${MAKE} -C libft
@@ -69,4 +54,4 @@ fclean:		clean
 
 re: 			fclean all
 
-.PHONY : 	all clean fclean re bonus style test web docs docs-serve e2e help libft-sync
+.PHONY : 	all clean fclean re bonus test web docs docs-serve e2e help libft-sync

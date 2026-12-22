@@ -3,7 +3,7 @@
 ** malloc is a first-fit free list over memory grown with memory.grow, with an
 ** 8-byte header per block, so the page can show live allocations and catch
 ** leaks. write() and exit() are imported from JavaScript: write collects the
-** moves push_swap prints, exit ends the run (JavaScript throws to unwind).
+** moves the program prints, exit ends the run (JavaScript throws to unwind).
 */
 #include <stddef.h>
 
