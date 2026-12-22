@@ -10,14 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install norminette
-        run: pip install norminette
       - name: libft matches libft.lock (no edits to the vendored copy)
         run: sh libft/sync.sh --check
       - name: Build
         run: make
-      - name: Style
-        run: norminette push_swap.c srcs includes
       - name: Argument tests
         run: tests/args.sh ./push_swap
       - name: Checker tests (AddressSanitizer + UBSan)

@@ -1,5 +1,5 @@
 // Build one self-contained index.html:
-// 1. compile push_swap's C sources (and the libft it uses) to WebAssembly with
+// 1. compile the program's C sources (and the libft it uses) to WebAssembly with
 //    clang, no emscripten: the program only needs malloc, free, write and exit,
 //    which web/wasm/runtime.c provides,
 // 2. embed the .wasm as base64, 3. type-check and bundle, 4. inline into the page.
@@ -29,7 +29,7 @@ const git = (...a) => { try { return execFileSync("git", a, { encoding: "utf8" }
 const sha = process.env.GITHUB_SHA || git("rev-parse", "HEAD") || "unknown";
 const version = git("describe", "--tags", "--always", "--dirty") || sha.slice(0, 7);
 const stamp = { version, sha, built: new Date().toISOString() };
-const siteUrl = (process.env.SITE_URL ?? "https://mlrcbsousa.github.io/push_swap").replace(/\/$/, "");
+const siteUrl = (process.env.SITE_URL ?? "https://mlrcbsousa.github.io/stack-sort").replace(/\/$/, "");
 
 execFileSync("npx", ["tsc", "--noEmit"], { stdio: "inherit" });
 const out = await build({ entryPoints: ["src/boot.ts"], bundle: true, format: "esm", minify: true, write: false, target: "es2022" });

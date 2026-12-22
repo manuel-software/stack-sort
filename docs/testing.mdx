@@ -7,7 +7,7 @@ description: A checker in Python replays every move, on all small inputs, random
 make test
 ```
 
-builds push_swap with AddressSanitizer and UBSan, then runs `tests/check.py`, which acts
+builds the program with AddressSanitizer and UBSan, then runs `tests/check.py`, which acts
 as the checker: it runs the program, replays every printed move on its own two stacks, and
 checks that a ends up sorted and b empty. `tests/args.sh` then checks the exact output
 and exit code for argument edge cases (overflow, leading zeros, the `int` limits).

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// The visualiser runs push_swap compiled to WebAssembly and replays its moves.
+// The visualiser runs the C program compiled to WebAssembly and replays its moves.
 // The C output must sort every size, report errors like the native build, and
 // a share link must replay the same input.
 

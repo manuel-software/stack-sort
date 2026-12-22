@@ -1,5 +1,5 @@
 {
-  "name": "push_swap-web",
+  "name": "stack-sort-web",
   "private": true,
   "type": "module",
   "scripts": {

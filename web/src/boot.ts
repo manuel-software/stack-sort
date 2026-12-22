@@ -1,4 +1,4 @@
-// The visualiser: push_swap (C, in WebAssembly) produces the moves; the page
+// The visualiser: the C program (in WebAssembly) produces the moves; the page
 // replays them on two stacks drawn as bars, with play, step, speed and scrub.
 import { runC, Stacks, shuffled, OPS } from "./pushswap";
 import { WASM_BASE64 } from "./wasm.gen";
@@ -20,7 +20,7 @@ function load(values: number[]) {
   input = values;
   const r = runC(mod, values.map(String));
   errEl.hidden = !r.error;
-  errEl.textContent = r.error ? `push_swap printed "${r.error}" (exit ${r.code})` : "";
+  errEl.textContent = r.error ? `the program printed "${r.error}" (exit ${r.code})` : "";
   ops = r.error ? [] : r.ops;
   const check = new Stacks(values);
   for (const op of ops) check.apply(op);
@@ -105,7 +105,7 @@ $<HTMLFormElement>("#own").addEventListener("submit", (e) => {
   const v = numsIn.value.trim().split(/[\s,]+/).filter(Boolean);
   const r = v.map(Number);
   if (v.length && r.every(Number.isFinite)) { load(r); setPlaying(true); }
-  else { const res = runC(mod, v); errEl.hidden = false; errEl.textContent = `push_swap printed "${res.error || "nothing"}" (exit ${res.code})`; }
+  else { const res = runC(mod, v); errEl.hidden = false; errEl.textContent = `the program printed "${res.error || "nothing"}" (exit ${res.code})`; }
 });
 $("[data-share]").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(location.href); $("[data-share]").textContent = "Link copied"; }

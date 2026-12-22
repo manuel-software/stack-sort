@@ -1,4 +1,4 @@
-// Runs push_swap's own C code (compiled to WebAssembly by build.mjs) and
+// Runs the program's own C code (compiled to WebAssembly by build.mjs) and
 // applies its moves to two stacks, the way a checker does.
 
 export type Op = "sa" | "sb" | "ss" | "pa" | "pb" | "ra" | "rb" | "rr" | "rra" | "rrb" | "rrr";
@@ -9,7 +9,7 @@ export interface Run { ops: string[]; error: string; code: number; }
 export function runC(mod: WebAssembly.Module, args: string[]): Run {
   let out = "", err = "", code = 0;
   class Exit extends Error {}
-  // A fresh instance per run: push_swap calls exit() on errors and keeps globals.
+  // A fresh instance per run: the program calls exit() on errors and keeps globals.
   const inst: WebAssembly.Instance = new WebAssembly.Instance(mod, {
     env: {
       js_write(fd: number, p: number, n: number) {
