@@ -1,6 +1,6 @@
 // The visualiser: the C program (in WebAssembly) produces the moves; the page
 // replays them on two stacks drawn as bars, with play, step, speed and scrub.
-import { runC, Stacks, shuffled, OPS } from "./pushswap";
+import { runC, Stacks, shuffled, OPS } from "./stacksort";
 import { WASM_BASE64 } from "./wasm.gen";
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
@@ -132,5 +132,5 @@ else {
 }
 setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
 requestAnimationFrame(frame);
-(globalThis as { pushswap?: unknown }).pushswap = { runC: (a: string[]) => runC(mod, a), get ops() { return ops; }, get step() { return step; }, seek };
+(globalThis as { stacksort?: unknown }).stacksort = { runC: (a: string[]) => runC(mod, a), get ops() { return ops; }, get step() { return step; }, seek };
 document.body.dataset.ready = "true";

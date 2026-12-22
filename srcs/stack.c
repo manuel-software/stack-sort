@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "stack_sort.h"
 
 //	Stack#push is same as Array#shift
 void	stack_push(t_stack *stack, void *content)

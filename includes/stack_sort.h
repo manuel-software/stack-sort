@@ -1,5 +1,5 @@
-#ifndef PUSH_SWAP_H
-# define PUSH_SWAP_H
+#ifndef STACK_SORT_H
+# define STACK_SORT_H
 
 # include "libft.h"
 # include "ft_stack.h"

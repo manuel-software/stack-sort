@@ -23,7 +23,7 @@ test("the C build sorts 5, 10, 100 and 500 numbers and the replay ends sorted", 
   await open(page);
   for (const n of ["5", "10", "100", "500"]) {
     await page.selectOption("#size", n);
-    const total = await page.evaluate(() => { const ps = (globalThis as unknown as { pushswap: PS }).pushswap; ps.seek(1e9); return ps.ops.length; });
+    const total = await page.evaluate(() => { const ps = (globalThis as unknown as { stacksort: PS }).stacksort; ps.seek(1e9); return ps.ops.length; });
     await expect(page.locator("[data-stat]")).toHaveAttribute("data-sorted", "true");
     if (n === "100") expect(total).toBeLessThanOrEqual(1100);
     if (n === "500") expect(total).toBeLessThanOrEqual(7000);
@@ -32,7 +32,7 @@ test("the C build sorts 5, 10, 100 and 500 numbers and the replay ends sorted", 
 
 test("bad input shows the C program's error", async ({ page }) => {
   await open(page);
-  const r = await page.evaluate(() => (globalThis as unknown as { pushswap: PS }).pushswap.runC(["1", "2", "2"]));
+  const r = await page.evaluate(() => (globalThis as unknown as { stacksort: PS }).stacksort.runC(["1", "2", "2"]));
   expect(r).toEqual({ ops: [], error: "Error", code: 1 });
   await page.fill("#nums", "3 3");
   await page.click("form#own button");
@@ -44,12 +44,12 @@ test("own numbers and the share link replay the same moves @mobile", async ({ pa
   await page.fill("#nums", "4 -2 9 0 7");
   await page.click("form#own button");
   await expect(page).toHaveURL(/#nums=4,-2,9,0,7$/);
-  const ops = await page.evaluate(() => (globalThis as unknown as { pushswap: PS }).pushswap.ops.join(" "));
+  const ops = await page.evaluate(() => (globalThis as unknown as { stacksort: PS }).stacksort.ops.join(" "));
   expect(ops.length).toBeGreaterThan(0);
   await page.goto("about:blank");
   await open(page, "#nums=4,-2,9,0,7");
-  expect(await page.evaluate(() => (globalThis as unknown as { pushswap: PS }).pushswap.ops.join(" "))).toBe(ops);
-  await page.evaluate(() => (globalThis as unknown as { pushswap: PS }).pushswap.seek(1e9));
+  expect(await page.evaluate(() => (globalThis as unknown as { stacksort: PS }).stacksort.ops.join(" "))).toBe(ops);
+  await page.evaluate(() => (globalThis as unknown as { stacksort: PS }).stacksort.seek(1e9));
   await expect(page.locator("[data-stat]")).toContainText("sorted ✓");
 });
 
@@ -61,7 +61,7 @@ test("step, back and scrub move one at a time", async ({ page }) => {
   await page.click("[data-step]");
   await page.click("[data-step]");
   await page.click("[data-back]");
-  expect(await page.evaluate(() => (globalThis as unknown as { pushswap: PS }).pushswap.step)).toBe(1);
+  expect(await page.evaluate(() => (globalThis as unknown as { stacksort: PS }).stacksort.step)).toBe(1);
   await expect(page.locator("[data-stat]")).toContainText(/^1 \//);
 });
 

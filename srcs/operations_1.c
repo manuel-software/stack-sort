@@ -1,4 +1,4 @@
-#include "push_swap.h"
+#include "stack_sort.h"
 
 void	sa(t_stack *a, t_stack *b)
 {

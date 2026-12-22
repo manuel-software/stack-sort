@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests for the sorter: a checker that replays the moves, plus error cases.
 
-Usage: tests/check.py [./push_swap]
+Usage: tests/check.py [./stack-sort]
 
 - Every move printed must be one of the 11 known moves.
 - Replaying the moves on stack a must leave a sorted, and b empty.
@@ -12,7 +12,7 @@ Run under AddressSanitizer (make test does) to also catch leaks and overflows.
 """
 import itertools, random, subprocess, sys
 
-BIN = sys.argv[1] if len(sys.argv) > 1 else "./push_swap"
+BIN = sys.argv[1] if len(sys.argv) > 1 else "./stack-sort"
 OPS = {"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"}
 # size -> max moves allowed. 3: 2 at most, 5: 10 at most (sort_small,
 # sort_medium); 100 and 500: radix sort on bits, always 1084 and 6784.

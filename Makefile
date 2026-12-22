@@ -5,10 +5,10 @@ RM			= rm -f
 INC			= -Iincludes -Ilibft/include
 UNAME 	:= ${shell uname}
 OBJ			= ${SRC:.c=.o}
-SRC			= push_swap.c srcs/stack.c srcs/operations_0.c srcs/operations_1.c \
+SRC			= stack_sort.c srcs/stack.c srcs/operations_0.c srcs/operations_1.c \
 					srcs/sort.c
 
-NAME		= push_swap
+NAME		= stack-sort
 
 ${NAME}:	${OBJ}
 					${MAKE} -C libft
@@ -22,9 +22,9 @@ all:			${NAME}
 test:		## checker and argument tests on an AddressSanitizer + UBSan build
 					${MAKE} -C libft
 					${CC} -Wall -Wextra -Werror -g -fsanitize=address,undefined -fno-sanitize-recover=undefined \
-						${INC} ${SRC} ${LINKS} -o tests/push_swap_asan
-					python3 tests/check.py tests/push_swap_asan
-					tests/args.sh tests/push_swap_asan
+						${INC} ${SRC} ${LINKS} -o tests/stack-sort_asan
+					python3 tests/check.py tests/stack-sort_asan
+					tests/args.sh tests/stack-sort_asan
 
 web:		## browser visualiser: the C compiled to WebAssembly (needs clang)
 					cd web && npm ci && npm run build
@@ -50,7 +50,7 @@ clean:
 					${RM} ${OBJ}
 
 fclean:		clean
-					${RM} ${NAME} tests/push_swap_asan
+					${RM} ${NAME} tests/stack-sort_asan
 
 re: 			fclean all
 

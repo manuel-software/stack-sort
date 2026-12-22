@@ -22,7 +22,7 @@ The page runs the program's own C sources, compiled with clang and no emscripten
 clang --target=wasm32 -std=gnu17 -O2 -nostdlib -ffreestanding -fno-builtin \
   -I web/wasm/include -I includes -I libft \
   -Wl,--no-entry -Wl,--export=run -Wl,--export=malloc -Wl,--export=free \
-  -o push_swap.wasm web/wasm/runtime.c web/wasm/entry.c push_swap.c srcs/*.c libft/*.c
+  -o stack-sort.wasm web/wasm/runtime.c web/wasm/entry.c stack_sort.c srcs/*.c libft/*.c
 ```
 
 - `web/wasm/runtime.c` gives the program what it needs from the system: `malloc` and

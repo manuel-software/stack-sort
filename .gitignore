@@ -50,12 +50,12 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
-push_swap
+stack-sort
 Evaluation.pdf
 checker
-push_swap_run_args.log
+stack-sort_run_args.log
 .vscode/
 .DS_Store
 site/
 .serve/
-tests/push_swap_asan
+tests/stack-sort_asan
