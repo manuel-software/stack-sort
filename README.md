@@ -14,16 +14,16 @@ Sort a list of integers using only two stacks and eleven moves, in as few moves 
 ## Quick start
 
 ```bash
-make                      # builds ./push_swap
-./push_swap 3 -1 42 7     # prints the moves, one per line
+make                      # builds ./stack-sort
+./stack-sort 3 -1 42 7     # prints the moves, one per line
 make test                 # replays every move and checks the result, under sanitizers
 make help                 # all targets
 ```
 
 ```text
-$ ./push_swap 2 1 3
+$ ./stack-sort 2 1 3
 sa
-$ ./push_swap 1 2 2
+$ ./stack-sort 1 2 2
 Error
 ```
 

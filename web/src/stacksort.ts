@@ -21,7 +21,7 @@ export function runC(mod: WebAssembly.Module, args: string[]): Run {
     },
   });
   const e = inst.exports as unknown as { memory: WebAssembly.Memory; malloc(n: number): number; run(argc: number, argv: number): number };
-  const all = ["push_swap", ...args];
+  const all = ["stack-sort", ...args];
   const argv = e.malloc(4 * (all.length + 1));
   all.forEach((a, i) => {
     const b = new TextEncoder().encode(a + "\0");

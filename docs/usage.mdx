@@ -4,7 +4,7 @@ description: The two stacks, the eleven moves, valid input and errors.
 ---
 
 ```bash
-./push_swap <integer> [integer ...]
+./stack-sort <integer> [integer ...]
 ```
 
 The numbers start on **stack a**, first argument on top. **Stack b** starts empty.
@@ -32,7 +32,7 @@ Any bad input prints `Error` on stderr, nothing on stdout, and exits with 1:
 - a number given twice (`3 3`, or `0 -0`).
 
 ```text
-$ ./push_swap 1 2 3 3
+$ ./stack-sort 1 2 3 3
 Error
 ```
 

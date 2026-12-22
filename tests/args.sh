@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Argument handling: expected exit code, stdout and stderr for each input.
 set -u
-BIN=$(realpath "${1:-./push_swap}")
+BIN=$(realpath "${1:-./stack-sort}")
 fail=0
 check() { # check "<args>" <code> "<stdout>" "<stderr>"
 	out=$("$BIN" $1 2>/tmp/ps_err); code=$?; err=$(cat /tmp/ps_err)

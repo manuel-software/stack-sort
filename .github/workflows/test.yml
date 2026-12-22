@@ -15,6 +15,6 @@ jobs:
       - name: Build
         run: make
       - name: Argument tests
-        run: tests/args.sh ./push_swap
+        run: tests/args.sh ./stack-sort
       - name: Checker tests (AddressSanitizer + UBSan)
         run: make test
